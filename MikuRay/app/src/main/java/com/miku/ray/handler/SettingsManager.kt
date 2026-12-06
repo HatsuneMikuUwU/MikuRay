@@ -19,6 +19,7 @@ import com.miku.ray.AppConfig.VPN
 import com.miku.ray.dto.entities.ProfileEntry
 import com.miku.ray.dto.entities.ProfileItem
 import com.miku.ray.dto.entities.RulesetItem
+import com.miku.ray.dto.entities.ensureUniqueIds
 import com.miku.ray.dto.entities.SubscriptionItem
 import com.miku.ray.dto.V2rayConfig
 import com.miku.ray.enums.EConfigType
@@ -141,23 +142,7 @@ object SettingsManager {
     }
 
     fun ensureRoutingRulesetIds(rulesetList: MutableList<RulesetItem>): Boolean {
-        val usedIds = HashSet<String>(rulesetList.size)
-        var changed = false
-        rulesetList.forEach { ruleset ->
-            val currentId = ruleset.id.trim()
-            if (currentId.isEmpty() || !usedIds.add(currentId)) {
-                var replacement: String
-                do {
-                    replacement = Utils.getUuid()
-                } while (!usedIds.add(replacement))
-                ruleset.id = replacement
-                changed = true
-            } else if (ruleset.id != currentId) {
-                ruleset.id = currentId
-                changed = true
-            }
-        }
-        return changed
+        return rulesetList.ensureUniqueIds()
     }
 
     fun getRoutingRuleset(index: Int): RulesetItem? {

@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.miku.ray.dto.UrlContentRequest
 import com.miku.ray.dto.entities.RulesetItem
+import com.miku.ray.dto.entities.ensureUniqueIds
 import com.miku.ray.handler.MmkvManager
 import com.miku.ray.handler.SettingsManager
 import com.miku.ray.util.HttpUtil
@@ -26,7 +27,7 @@ class RoutingSettingsViewModel : ViewModel() {
 
     fun reload() {
         val loaded = MmkvManager.decodeRoutingRulesets() ?: mutableListOf()
-        if (SettingsManager.ensureRoutingRulesetIds(loaded)) {
+        if (loaded.ensureUniqueIds()) {
             MmkvManager.encodeRoutingRulesets(loaded)
         }
         _rulesets.value = loaded.toList()
