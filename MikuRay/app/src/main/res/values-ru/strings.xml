@@ -147,6 +147,7 @@
     <string name="server_lab_port_hop">Port Hopping</string>
     <string name="server_lab_port_hop_tip">Переопределит порт</string>
     <string name="server_lab_port_hop_interval">Интервал Port Hopping</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Интервал Port Hopping (секунды или мин-макс)</string>
     <string name="server_lab_bandwidth_down">Входящая полоса</string>
     <string name="server_lab_bandwidth_down_tip">Единицы: k/m/g/t</string>
     <string name="server_lab_bandwidth_up">Исходящая полоса</string>

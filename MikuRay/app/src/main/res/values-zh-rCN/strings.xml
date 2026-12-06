@@ -147,6 +147,7 @@
     <string name="server_lab_port_hop">跳跃端口</string>
     <string name="server_lab_port_hop_tip">会覆盖服务器端口</string>
     <string name="server_lab_port_hop_interval">端口跳跃间隔 (秒)</string>
+    <string name="title_pref_hysteria_port_hopping_interval">端口跳跃间隔（秒或最小-最大）</string>
     <string name="server_lab_bandwidth_down">带宽下行</string>
     <string name="server_lab_bandwidth_down_tip">支持的单位 k/m/g/t</string>
     <string name="server_lab_bandwidth_up">带宽上行</string>

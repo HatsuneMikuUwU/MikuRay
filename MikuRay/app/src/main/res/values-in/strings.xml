@@ -147,6 +147,7 @@
     <string name="server_lab_port_hop">Port Hopping</string>
     <string name="server_lab_port_hop_tip">Bakal nimpa port aslinya</string>
     <string name="server_lab_port_hop_interval">Interval Port Hopping</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Interval Port Hopping (detik atau min-maks)</string>
     <string name="server_lab_bandwidth_down">Limit Bandwidth turun</string>
     <string name="server_lab_bandwidth_down_tip">Satuan: k/m/g/t</string>
     <string name="server_lab_bandwidth_up">Limit Bandwidth naik</string>

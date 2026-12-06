@@ -150,6 +150,7 @@
     <string name="server_lab_port_hop">Port Hopping</string>
     <string name="server_lab_port_hop_tip">Will override the port</string>
     <string name="server_lab_port_hop_interval">Port Hopping Interval</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Port Hopping Interval (seconds or min-max)</string>
     <string name="server_lab_bandwidth_down">Bandwidth down</string>
     <string name="server_lab_bandwidth_down_tip">Supported units: k/m/g/t</string>
     <string name="server_lab_bandwidth_up">Bandwidth up</string>

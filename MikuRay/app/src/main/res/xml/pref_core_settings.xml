@@ -166,6 +166,14 @@
             app:dialogIcon="@drawable/rmx_global_line"
             app:layout="@layout/uwu_mid" />
 
+        <EditTextPreference
+            android:defaultValue="30"
+            android:icon="@drawable/rmx_system_timer_line"
+            android:key="pref_hysteria_port_hopping_interval"
+            android:title="@string/title_pref_hysteria_port_hopping_interval"
+            app:dialogIcon="@drawable/rmx_system_timer_line"
+            app:layout="@layout/uwu_mid" />
+
         <ListPreference
             android:defaultValue="Loyalsoldier/v2ray-rules-dat"
             android:entries="@array/geo_files_sources_entries"
