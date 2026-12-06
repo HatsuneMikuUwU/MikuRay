@@ -37,6 +37,9 @@ data class ProfileItem(
     var authority: String? = null,
     var xhttpMode: String? = null,
     var xhttpExtra: String? = null,
+    var xdriveService: String? = null,
+    var xdriveSecrets: String? = null,
+    var xdriveExtra: String? = null,
     var finalMask: String? = null,
     var security: String? = null,
     var sni: String? = null,
@@ -138,6 +141,9 @@ data class ProfileItem(
             && this.serviceName == obj.serviceName
             && this.authority == obj.authority
             && this.xhttpMode == obj.xhttpMode
+            && this.xdriveService == obj.xdriveService
+            && this.xdriveSecrets == obj.xdriveSecrets
+            && this.xdriveExtra == obj.xdriveExtra
 
             && this.security == obj.security
             && this.sni == obj.sni

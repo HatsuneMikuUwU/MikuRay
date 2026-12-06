@@ -59,7 +59,15 @@ object CoreOutboundBuilder {
                 muxEnabled = false
             }
 
-            if (muxEnabled) {
+            if (outbound.streamSettings?.network == NetworkType.XDRIVE.type) {
+                // Xray-core refuses an xdrive outbound unless Mux.Cool carries every connection,
+                // so the per-profile mux switch does not apply to this transport.
+                outbound.mux = buildXdriveMux(
+                    concurrency = profileItem.muxConcurrency,
+                    xudpConcurrency = profileItem.muxXudpConcurrency,
+                    xudpProxyUDP443 = profileItem.muxXudpQuic
+                )
+            } else if (muxEnabled) {
                 outbound.mux?.enabled = true
                 outbound.mux?.concurrency = (profileItem.muxConcurrency ?: "8").toIntOrNull() ?: 8
                 outbound.mux?.xudpConcurrency = (profileItem.muxXudpConcurrency ?: AppConfig.DEFAULT_MUX_XUDP_CONCURRENCY).toIntOrNull()
@@ -143,7 +151,8 @@ object CoreOutboundBuilder {
             settings.port = profileItem.serverPort.orEmpty().toInt()
             settings.id = profileItem.password.orEmpty()
             settings.encryption = profileItem.method
-            settings.flow = profileItem.flow
+            // Xray-core rejects VLESS "flow" on the xdrive transport.
+            settings.flow = if (profileItem.network == NetworkType.XDRIVE.type) null else profileItem.flow
             settings.level = AppConfig.DEFAULT_LEVEL
         }
 
@@ -418,6 +427,45 @@ object CoreOutboundBuilder {
         return request
     }
 
+    /**
+     * Builds `xdriveSettings` from a profile.
+     *
+     * The extra JSON object may hold any XDriveConfig field (s3, template, xmux, timings...);
+     * the dedicated service, remote folder and secrets fields override it when set.
+     *
+     * @return the settings, or null when the extra JSON is not a valid XDriveConfig object.
+     */
+    fun buildXdriveSettings(profileItem: ProfileItem): OutboundBean.StreamSettingsBean.XdriveSettingsBean? {
+        val extra = profileItem.xdriveExtra?.nullIfBlank()
+        val settings = if (extra == null) {
+            OutboundBean.StreamSettingsBean.XdriveSettingsBean()
+        } else {
+            JsonUtil.fromJsonSafe(extra, OutboundBean.StreamSettingsBean.XdriveSettingsBean::class.java) ?: return null
+        }
+        profileItem.xdriveService?.nullIfBlank()?.let { settings.service = it.trim() }
+        // "Google Drive" is the deprecated spelling Xray-core still maps to "google-drive".
+        if (settings.service.isNullOrBlank() || settings.service == "Google Drive") {
+            settings.service = AppConfig.XDRIVE_SERVICE_GOOGLE_DRIVE
+        }
+        profileItem.path?.nullIfBlank()?.let { settings.remoteFolder = it.trim() }
+        profileItem.xdriveSecrets?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }?.ifEmpty { null }
+            ?.let { settings.secrets = it }
+        return settings
+    }
+
+    /**
+     * Mux settings for an xdrive outbound: always enabled, with the profile's mux preferences
+     * coerced into the ranges Xray-core accepts for xdrive (no negative concurrency, no "skip").
+     */
+    fun buildXdriveMux(concurrency: String?, xudpConcurrency: String?, xudpProxyUDP443: String?): OutboundBean.MuxBean =
+        OutboundBean.MuxBean(
+            enabled = true,
+            concurrency = concurrency?.trim()?.toIntOrNull()?.takeIf { it > 0 } ?: 8,
+            xudpConcurrency = xudpConcurrency?.trim()?.toIntOrNull()?.takeIf { it >= 0 }
+                ?: AppConfig.DEFAULT_MUX_XUDP_CONCURRENCY.toInt(),
+            xudpProxyUDP443 = xudpProxyUDP443?.takeIf { it.isNotBlank() && it != "skip" } ?: "reject"
+        )
+
     fun populateTransportSettings(streamSettings: OutboundBean.StreamSettingsBean, profileItem: ProfileItem): String? {
         val transport = profileItem.network.orEmpty()
         val headerType = profileItem.headerType
@@ -522,6 +570,13 @@ object CoreOutboundBuilder {
                 xhttpSetting.mode = xhttpMode
                 xhttpSetting.extra = JsonUtil.parseString(xhttpExtra)
                 streamSettings.xhttpSettings = xhttpSetting
+            }
+
+            NetworkType.XDRIVE.type -> {
+                streamSettings.xdriveSettings = buildXdriveSettings(profileItem)
+                if (streamSettings.xdriveSettings == null) {
+                    LogUtil.e(AppConfig.TAG, "Failed to build xdrive settings: extra is not a valid XDriveConfig JSON object")
+                }
             }
 
             NetworkType.H2.type, NetworkType.HTTP.type -> {

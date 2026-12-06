@@ -11,7 +11,8 @@ enum class NetworkType(val type: String) {
 
     GRPC("grpc"),
     HYSTERIA("hysteria"),
-    MASQUE("masque");
+    MASQUE("masque"),
+    XDRIVE("xdrive");
 
     companion object {
         fun fromString(type: String?) = entries.find { it.type == type } ?: TCP

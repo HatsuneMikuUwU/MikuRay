@@ -155,6 +155,12 @@
     <string name="server_lab_xhttp_mode">XHTTP 模式</string>
     <string name="server_lab_xhttp_extra">XHTTP Extra</string>
     <string name="server_lab_xhttp_extra_tip">原始 JSON，格式： { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">xdrive 服务</string>
+    <string name="server_lab_xdrive_remote_folder">xdrive 远程文件夹</string>
+    <string name="server_lab_xdrive_secrets">xdrive 密钥</string>
+    <string name="server_lab_xdrive_secrets_tip">逗号分隔 (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">xdrive Extra</string>
+    <string name="server_lab_xdrive_extra_tip">原始 JSON，格式：{ XDriveObject } (s3, template, xmux...)</string>
     <string name="server_lab_final_mask">FinalMask</string>
     <string name="server_lab_final_mask_tip">原始 JSON 格式: { FinalMaskObject }</string>
     <string name="server_lab_ech_config_list">EchConfigList</string>

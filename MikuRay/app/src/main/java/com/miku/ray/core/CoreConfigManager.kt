@@ -14,6 +14,7 @@ import com.miku.ray.dto.entities.RulesetItem
 import com.miku.ray.enums.BalancerStrategyType
 import com.miku.ray.enums.CoreResolvedType
 import com.miku.ray.enums.EConfigType
+import com.miku.ray.enums.NetworkType
 import com.miku.ray.extension.isNotNullEmpty
 import com.miku.ray.handler.MmkvManager
 import com.miku.ray.handler.SettingsManager
@@ -428,7 +429,10 @@ object CoreConfigManager {
         v2rayConfig.fakedns = null
         v2rayConfig.stats = null
         v2rayConfig.policy = null
-        v2rayConfig.outbounds.forEach { key -> key.mux = null }
+        // xdrive outbounds keep their mux: Xray-core refuses to load them without Mux.Cool.
+        v2rayConfig.outbounds
+            .filter { it.streamSettings?.network != NetworkType.XDRIVE.type }
+            .forEach { key -> key.mux = null }
     }
 
     private fun toConfigResult(configContext: CoreConfigContext, v2rayConfig: V2rayConfig): ConfigResult {

@@ -158,6 +158,12 @@
     <string name="server_lab_xhttp_mode">XHTTP Mode</string>
     <string name="server_lab_xhttp_extra">XHTTP Extra</string>
     <string name="server_lab_xhttp_extra_tip">Raw JSON, format: { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">xdrive service</string>
+    <string name="server_lab_xdrive_remote_folder">xdrive remote folder</string>
+    <string name="server_lab_xdrive_secrets">xdrive secrets</string>
+    <string name="server_lab_xdrive_secrets_tip">Comma separated (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">xdrive Extra</string>
+    <string name="server_lab_xdrive_extra_tip">Raw JSON, format: { XDriveObject } (s3, template, xmux...)</string>
     <string name="server_lab_final_mask">finalMask</string>
     <string name="server_lab_final_mask_tip">Raw JSON, format: { FinalMaskObject }</string>
     <string name="server_lab_ech_config_list">EchConfigList</string>

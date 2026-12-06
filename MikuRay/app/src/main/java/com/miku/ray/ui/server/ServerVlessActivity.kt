@@ -125,7 +125,7 @@ class ServerVlessActivity : BaseActivity() {
             return false
         }
         if (transportFields.extraText.isNotNullEmpty() && JsonUtil.parseString(transportFields.extraText) == null) {
-            snackbarError(getString(R.string.server_lab_xhttp_extra), title = getString(R.string.title_alerter_error))
+            snackbarError(getString(transportFields.extraLabelRes), title = getString(R.string.title_alerter_error))
             return false
         }
         if (transportFields.finalMaskText.isNotNullEmpty() && JsonUtil.parseString(transportFields.finalMaskText) == null) {

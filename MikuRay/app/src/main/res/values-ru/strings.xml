@@ -155,6 +155,12 @@
     <string name="server_lab_xhttp_mode">Режим XHTTP</string>
     <string name="server_lab_xhttp_extra">XHTTP Extra</string>
     <string name="server_lab_xhttp_extra_tip">Дополнительный JSON, формат: { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">Сервис xdrive</string>
+    <string name="server_lab_xdrive_remote_folder">Удалённая папка xdrive</string>
+    <string name="server_lab_xdrive_secrets">Секреты xdrive</string>
+    <string name="server_lab_xdrive_secrets_tip">Через запятую (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">xdrive Extra</string>
+    <string name="server_lab_xdrive_extra_tip">Необработанный JSON, формат: { XDriveObject } (s3, template, xmux...)</string>
     <string name="server_lab_final_mask">finalMask</string>
     <string name="server_lab_final_mask_tip">JSON, формат: { FinalMaskObject }</string>
     <string name="server_lab_ech_config_list">EchConfigList</string>
